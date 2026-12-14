@@ -245,7 +245,7 @@ body.pf-dark .cash-expected:not(.cash-expected-main){background:#19394b;border-c
 /* v3.50 · confirmaciones de caja visibles en cualquier pestaña */
 #cashSaveNotice{position:fixed;right:22px;bottom:22px;z-index:1000;display:flex;align-items:center;gap:12px;width:max-content;max-width:min(430px,calc(100vw - 32px));padding:14px 15px;background:#075c43;color:#fff;border:1px solid #0b825c;border-radius:13px;box-shadow:0 12px 32px #152c4050;font-size:14px;font-weight:750;line-height:1.4}
 #cashSaveNotice[hidden]{display:none!important}#cashSaveNotice.error{background:#9e2925;border-color:#bc443b}#cashSaveNoticeIcon{display:grid;place-items:center;width:29px;height:29px;flex-shrink:0;border-radius:50%;background:#ffffff25;font-size:19px}#cashSaveNoticeText{min-width:0;overflow-wrap:anywhere}#cashSaveNoticeClose{border:0;background:transparent;color:#fff;font-size:22px;cursor:pointer;padding:0 5px;align-self:center;flex-shrink:0}#cashSaveNoticeClose:focus-visible{outline:2px solid white;outline-offset:3px}@media(max-width:700px){#cashSaveNotice{right:16px;bottom:16px;max-width:calc(100vw - 32px)}}
-/* v3.52 · movimientos adicionales sin categorías */
+/* v3.53 · movimientos adicionales sin categorías */
 #cashMoveForm .cash-other-fields{grid-template-columns:minmax(150px,1fr) minmax(100px,.65fr) minmax(180px,2fr)}
 #cashMoveForm .cash-move-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
 #cashMoveSubmit.cash-out{background:#b42318;color:#fff}#cashMoveSubmit.cash-in{background:#087a55;color:#fff}
@@ -298,7 +298,7 @@ body.pf-dark .cash-expected:not(.cash-expected-main){background:#19394b;border-c
         <div class="mini-stat"><span>Stock bajo</span><b id="sideLow">0</b></div>
         <div class="mini-stat"><span>Estado</span><b><span id="statusDot" class="status-dot"></span><span id="statusText">Sin cargar</span></b></div>
       </div>
-    <div class="app-version">v3.52</div></aside>
+    <div class="app-version">v3.53</div></aside>
 
     <main class="content">
       <section class="page active" id="page-consulta">
@@ -1769,7 +1769,7 @@ function refreshAmounts(){if(!current?.open)return;const sales=cents($c('cashSal
  const canDeliver=count!==null&&next!==null&&next<=count;$c('cashDelivery').textContent=fmt(canDeliver?count-next:null);$c('cashDeliveryNote').textContent=next!==null&&count!==null&&next>count?'El fondo no puede superar el dinero contado.':canDeliver?'': '';$c('cashDeliveryNote').className='cash-step-note '+(next!==null&&count!==null&&next>count?'cash-negative':'');$c('cashCloseNote').required=difference!==null&&difference!==0;
 }
 function setDisabled(){document.querySelectorAll('#cashOpenForm button,#cashMoveForm button[type=submit],#cashCloseForm button,#cashMoves button,#cashDailyForm button,#cashEditInitial').forEach(b=>b.disabled=busy||!confirmed);document.querySelectorAll('#cashDailyForm input').forEach(b=>b.disabled=busy);['cashOperation','cashAmount','cashDetail','cashCancelEdit'].forEach(id=>$c(id).disabled=busy);updateImpact()}
-function render(){const open=!!current?.open;$c('cashOpen').hidden=!confirmed||open;$c('cashActive').hidden=!open;$c('cashState').textContent=!confirmed?'Borrador · sin confirmar':open?'● Caja abierta':'Caja cerrada';$c('cashDate').textContent=open?current.date+' · '+current.worker:'Jornada '+today()+' · Ecuador';if(!confirmed&&!open){setDisabled();return}if(!open){if(current?.lastFund!=null){$c('cashSuggestion').hidden=false;$c('cashSuggestion').textContent='Fondo anterior: '+fmt(current.lastFund);/* El fondo sugerido se muestra, no se rellena automáticamente. */}else {$c('cashSuggestion').hidden=true;$c('cashSuggestion').textContent='';}if(current?.lastDate===today()){$c('cashOpen').hidden=true;msg('La caja de hoy ya está cerrada. Consulta Históricos de caja.');}activeDate='';dailyDate='';dailyDirty=false;return;}
+function render(){const open=!!current?.open;$c('cashOpen').hidden=!confirmed||open;$c('cashActive').hidden=!open;$c('cashState').textContent=!confirmed?'Borrador · sin confirmar':open?'● Caja abierta':'Caja cerrada';$c('cashDate').textContent=open?current.date+' · '+current.worker:'Jornada '+today()+' · Ecuador';if(!confirmed&&!open){setDisabled();return}if(!open){if(current?.lastFund!=null){$c('cashSuggestion').hidden=false;$c('cashSuggestion').textContent='Fondo anterior: '+fmt(current.lastFund);/* El fondo sugerido se muestra, no se rellena automáticamente. */}else {$c('cashSuggestion').hidden=true;$c('cashSuggestion').textContent='';}if(current?.lastDate===today()){$c('cashOpen').hidden=true;msg('La caja de hoy ya está cerrada. Consulta Históricos de caja.');}activeDate='';dailyDate='';dailyDirty=false;setDisabled();return;}
  if(activeDate!==current.date){resetMove();activeDate=current.date;$c('cashCloseForm').reset();$c('cashSales').value='';$c('cashCloser').value=current.worker;}
  renderDaily();$c('cashMoves').innerHTML=movesHTML(current,true);$c('cashMoveCount').textContent=(current.moves||[]).filter(m=>!m.voided).length+' activos';refreshAmounts();setDisabled();}
 ['cashCounted','cashNext'].forEach(id=>$c(id).addEventListener('input',()=>{$c('cashConfirm').checked=false;refreshAmounts()}));
